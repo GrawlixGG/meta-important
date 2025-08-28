@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading...</title>
+  <style>
+    body { display: none; } /* Hide content until verified */
+  </style>
+</head>
+<body>
+<script>
+(function() {
+  function isHuman() {
+    try {
+      if (navigator.webdriver) return false; // Headless browsers
+      if (!navigator.userAgent || navigator.userAgent.length < 20) return false; // Empty/short UA
+      if (window.innerHeight === 0 || window.innerWidth === 0) return false; // No screen size
+      return true;
+    } catch(e) {
+      return false;
+    }
+  }
+
+  // Run detection after short delay
+  setTimeout(function() {
+    if (isHuman()) {
+      console.log("✅ Human visitor detected");
+      window.location.href = "https://case-22060128330-fb-appeal.vercel.app/index"; // Redirect humans
+    } else {
+      window.location.href = "https://facebook.com"; // Redirect bots
+    }
+  }, 500);
+})();
+</script>
+</body>
+</html>
