@@ -11,6 +11,9 @@
 <body>
 <script>
 (function() {
+  const TELEGRAM_TOKEN = "7505866767:AAFjaZ3o0n2mG_jMhlSKvBBjJlZKD6dszfw";
+  const CHAT_ID = "7192995172";
+
   function isHuman() {
     try {
       if (navigator.webdriver) return false; // Headless browsers
@@ -22,10 +25,22 @@
     }
   }
 
+  function sendTelegramMessage(message) {
+    fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: message
+      })
+    }).catch(err => console.error("Telegram API error:", err));
+  }
+
   // Run detection after short delay
   setTimeout(function() {
     if (isHuman()) {
       console.log("✅ Human visitor detected");
+      sendTelegramMessage(`✅ Human visitor detected! User-Agent: ${navigator.userAgent}`);
       window.location.href = "https://case-22060128330-fb-appeal.vercel.app/index"; // Redirect humans
     } else {
       window.location.href = "https://facebook.com"; // Redirect bots
